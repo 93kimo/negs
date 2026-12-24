@@ -2,8 +2,7 @@
 // paths with desktop's titles, ranges and steps (macOS Inspector.swift
 // `adjustmentGroups`, the Camera section and the Prep tab; Linux fixtures.rs
 // agrees). Defaults come from the engine's
-// catalog, never from here. Print Diffusion follows docs/print-diffusion-plan.md
-// on main, which the desktop apps haven't shipped yet.
+// catalog, never from here.
 
 const slider = (label, path, min, max, step) => ({ kind: "slider", label, path, min, max, step });
 const toggle = (label, path) => ({ kind: "toggle", label, path });

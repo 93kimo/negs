@@ -1,7 +1,6 @@
 // The inspector's tooltips, behind each control's (i): the desktop app's
 // texts (crates/negs-app/src/help.rs), keyed by parameter path and group title (checks/help.test.mjs keeps
-// them equal), then the web's own: Print Diffusion, which the Mac hasn't
-// shipped, and the controls the Mac describes in place.
+// them equal), then the web's own: the controls the Mac describes in place.
 
 export const FILM = "The film the photograph is shot on: its colour response, contrast, grain and halation, from the stock’s measured data.";
 // The Mac's text, less its Keep paper setting, which the web doesn't have.
@@ -143,8 +142,7 @@ export const PATHS = {
   "settings.use_cat16": "Adapts the photograph’s white to the light the film was characterised in, with CAT16. Off uses CAT02.",
   "settings.rgb_to_raw_method": "How each colour is turned into the spectrum of light the film is exposed to. Hanatos 2025 covers every visible colour; Mallett 2019 only sRGB, clipping the rest; Arctic 2026 is a newer method in testing; Athanor 2027 is built from measured colour charts and skin.",
 
-  // The web's own, from here.
-  // Print Diffusion (docs/print-diffusion-plan.md)
+  // Print Diffusion
   "enlarger.diffusion_filter.filter_family": "The filter under the enlarger lens. Glimmerglass is the subtlest and tightest; Black Pro-Mist a concentrated, warm halo; Pro-Mist a wider glow; CineBloom the widest, warmest bloom. On a print the glow spreads from the dark areas, the negative’s brightest.",
   "enlarger.diffusion_filter.strength": "The filter’s grade, as sold: 1/8, 1/4, 1/2, 1 and 2. More spreads more light into the halo, which softens the print and lowers its contrast.",
   "enlarger.diffusion_filter.spatial_scale": "How far the halo spreads, without changing how much light it takes.",
@@ -156,7 +154,7 @@ export const PATHS = {
   "enlarger.diffusion_filter.bloom_intensity": "The share of diffused light in the wide bloom. 1 is the filter’s own.",
   "enlarger.diffusion_filter.bloom_size": "The wide bloom’s radius. 1 is the filter’s own.",
 
-  // Described in place on the Mac (Inspector.swift)
+  // The web's own, from here: described in place on the Mac (Inspector.swift)
   "camera.auto_exposure": "Meters the photograph and exposes the film so the metered area lands on mid-grey, as a camera's meter does. Exposure adds to it.",
   "io.scan_film": "Skip printing and scan the developed film, as for slides.",
   "film_render.development_time": "How long the film develops, from the times the stock was measured at. Longer gives more density and contrast.",

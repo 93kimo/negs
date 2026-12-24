@@ -786,3 +786,37 @@ fn print_exposure_builds_off_the_lab_tab_and_on_film_scans() {
     let dimmed = build_row(&f.facts(), &f.ui(), id);
     assert!(dimmed.slider.is_some() && !dimmed.enabled, "populated but dimmed when scanning film");
 }
+
+/// The enlarger's filter is a module of its own beside the camera's: after
+/// the Enlarger, struck with the print, showing a preset's values as they are.
+#[test]
+fn print_diffusion_is_apart_from_lens_diffusion() {
+    let titles: Vec<_> = state::ADJUSTMENT_GROUPS.iter().map(|g| g.title).collect();
+    let enlarger = titles.iter().position(|t| *t == "Enlarger").unwrap();
+    assert_eq!(titles[enlarger + 1], "Print Diffusion");
+    let mut f = full();
+    f.tab = Tab::Lab;
+    f.all_open = true;
+    f.lab_all_controls = true;
+    let strength = "enlarger.diffusion_filter.strength";
+    let header = row_of(&f.view(), group("Print Diffusion"));
+    assert!(header.off && !header.changed && !row_of(&f.view(), slider(strength)).enabled);
+    // Switched on: its controls work, and the lens's filter stays off.
+    let camera = f.state.params["camera"].clone();
+    f.set("enlarger.diffusion_filter.active", json!(true));
+    f.set("enlarger.diffusion_filter.filter_family", json!("cinebloom"));
+    f.set(strength, json!(1.25));
+    // Past the slider's end, as a preset may hold.
+    f.set("enlarger.diffusion_filter.spatial_scale", json!(4.0));
+    let before = f.state.params.clone();
+    let view = f.view();
+    assert!(row_of(&view, group("Print Diffusion")).checked && row_of(&view, slider(strength)).enabled);
+    assert!(row_of(&view, group("Lens Diffusion")).off);
+    assert_eq!(f.state.params["camera"], camera);
+    assert_eq!(f.state.params, before, "showing a value doesn't change it");
+    // Scanning the film directly skips the print, and keeps the settings.
+    f.set("io.scan_film", json!(true));
+    assert!(row_of(&f.view(), group("Print Diffusion")).skipped);
+    f.set("io.scan_film", json!(false));
+    assert_eq!(f.state.params, before);
+}
